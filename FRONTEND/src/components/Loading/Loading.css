@@ -1,0 +1,213 @@
+/* Loading.css — fullscreen overlay + processing UI */
+
+/* Overlay backdrop: blur + fade-in */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: loading-fade-in 0.3s ease;
+}
+
+@keyframes loading-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Centered card */
+.loading-overlay__card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-3);
+  animation: loading-scale-in 0.3s ease;
+}
+
+@keyframes loading-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Header */
+.loading-overlay__header {
+  text-align: center;
+  margin-bottom: var(--space-2);
+}
+
+.loading-overlay__ai-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-1);
+  font-size: 1.75rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 50%;
+  animation: loading-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 40%, transparent); }
+  50%      { transform: scale(1.06); box-shadow: 0 0 0 10px transparent; }
+}
+
+.loading-overlay__title {
+  font-size: var(--font-size-xl);
+  margin-bottom: 0.25rem;
+}
+
+.loading-overlay__subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Live message */
+.loading-overlay__message {
+  text-align: center;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+  min-height: 1.5rem;
+  animation: loading-message-fade 0.4s ease;
+}
+
+@keyframes loading-message-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress bar */
+.loading-overlay__progress {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loading-overlay__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Meta row: % + time */
+.loading-overlay__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.loading-overlay__percent {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Steps list */
+.loading-overlay__steps {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.loading-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.loading-step--running  { color: var(--text); }
+.loading-step--completed { color: var(--text); }
+
+/* Step icons */
+.loading-step__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  color: #fff;
+  background-color: #22c55e;
+  border-radius: 50%;
+}
+
+.loading-step__circle {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+}
+
+.loading-step__spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: loading-spin 0.7s linear infinite;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .loading-overlay,
+  .loading-overlay__card,
+  .loading-overlay__ai-icon,
+  .loading-overlay__message,
+  .loading-overlay__progress-fill,
+  .loading-step__spinner {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Cancel button */
+.loading-overlay__cancel {
+  display: block;
+  margin: var(--space-2) auto 0;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.loading-overlay__cancel:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.loading-overlay__cancel:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

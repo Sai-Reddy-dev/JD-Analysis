@@ -1,0 +1,12 @@
+/* App.css — layout shell that stacks Navbar, page content, Footer */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Page content grows to push the footer down on short pages */
+.app-main {
+  flex: 1;
+  width: 100%;
+}

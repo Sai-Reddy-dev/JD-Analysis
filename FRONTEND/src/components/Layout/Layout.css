@@ -1,0 +1,4 @@
+/* Layout.css — minimal; most layout is handled in App.css */
+.app-main {
+  display: block;
+}

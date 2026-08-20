@@ -1,0 +1,138 @@
+/* Sections.css — shared styles for dashboard section bodies */
+
+/* Tag rows */
+.section__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Bullet lists (responsibilities, resume tips) */
+.section__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section__list-item {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.section__list-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.section__list-item--highlight {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+  border-radius: var(--radius-sm);
+  padding-left: 1.1rem;
+  padding-right: 0.4rem;
+}
+
+/* Empty state inside a section */
+.section__empty {
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Tech stack groups */
+.section__tech {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.section__tech-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.section__tech-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Stats grid */
+.section__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-1);
+}
+
+.section__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--background);
+}
+
+.section__stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.section__stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Collapsible JSON toggle */
+.section__toggle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.section__toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.section__toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.section__json {
+  margin: 0;
+  padding: var(--space-1);
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-sm);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 320px;
+}

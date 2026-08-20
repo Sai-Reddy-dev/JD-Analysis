@@ -1,0 +1,107 @@
+/* KeyboardShortcutsModal.css */
+.shortcuts-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: shortcuts-fade-in 0.2s ease;
+}
+
+@keyframes shortcuts-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.shortcuts-modal__panel {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+  animation: shortcuts-scale-in 0.25s ease;
+}
+
+@keyframes shortcuts-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.shortcuts-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.shortcuts-modal__title {
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+.shortcuts-modal__close {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  padding: 0 0.4rem;
+}
+
+.shortcuts-modal__close:hover {
+  color: var(--text);
+}
+
+.shortcuts-modal__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shortcuts-modal__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.shortcuts-modal__item:last-child {
+  border-bottom: none;
+}
+
+.shortcuts-modal__action {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.shortcuts-modal__keys {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.shortcuts-modal__key {
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--background);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shortcuts-modal,
+  .shortcuts-modal__panel { animation: none !important; }
+}

@@ -1,0 +1,39 @@
+/* BackToTop.css */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  animation: back-to-top-in 0.25s ease both;
+}
+
+.back-to-top:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes back-to-top-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { animation: none !important; transition: none !important; }
+}

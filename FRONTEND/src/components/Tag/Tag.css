@@ -1,0 +1,45 @@
+/* Tag.css — reusable pill chip */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  list-style: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Solid: filled with a soft theme tint (skills, soft skills) */
+.tag--solid {
+  color: var(--primary-dark);
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.tag--solid:hover {
+  background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Outline: theme-colored border (keywords, preferred skills) */
+.tag--outline {
+  color: var(--primary-dark);
+  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.tag--outline:hover {
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Highlighted by search */
+.tag--highlighted {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag { transition: none !important; transform: none !important; }
+}

@@ -1,0 +1,34 @@
+/* InputSelector.css — segmented toggle */
+.input-selector {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin: 0 auto var(--space-3);
+}
+
+.input-selector__tab {
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.input-selector__tab--active {
+  color: #fff;
+  background: var(--primary);
+}
+
+.input-selector__tab:not(.input-selector__tab--active):hover {
+  color: var(--primary);
+}
+
+.input-selector__tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

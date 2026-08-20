@@ -1,0 +1,22 @@
+/* CopyButton.css */
+.copy-button {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.copy-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.copy-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

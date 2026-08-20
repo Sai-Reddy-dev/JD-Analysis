@@ -1,0 +1,27 @@
+/* ApiStatusIndicator.css */
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.api-status__dot {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.api-status--online .api-status__label { color: #16a34a; }
+.api-status--offline .api-status__label { color: #dc2626; }
+.api-status--checking .api-status__label { color: #d97706; }
+
+@media (max-width: 560px) {
+  .api-status__label { display: none; }
+}

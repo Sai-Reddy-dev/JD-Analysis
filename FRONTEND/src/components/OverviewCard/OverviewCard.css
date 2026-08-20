@@ -1,0 +1,58 @@
+/* OverviewCard.css */
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: overview-card-fade-in 0.4s ease both;
+}
+
+.overview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes overview-card-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.overview-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  margin-bottom: 0.25rem;
+}
+
+.overview-card__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.overview-card__value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-card,
+  .overview-card:hover {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

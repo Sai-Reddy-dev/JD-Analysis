@@ -1,0 +1,40 @@
+/* Home.css */
+.home__upload {
+  padding: var(--space-4) 0;
+}
+
+.home__section-title {
+  text-align: center;
+  font-size: var(--font-size-xl);
+  margin-bottom: 0.25rem;
+}
+
+.home__section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* Friendly inline error shown under the upload box */
+.home__error {
+  max-width: 560px;
+  margin: var(--space-1) auto 0;
+  text-align: center;
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+.home__selector {
+  display: flex;
+  justify-content: center;
+}
+
+.home__generate {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-3);
+}

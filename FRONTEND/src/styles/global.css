@@ -1,0 +1,131 @@
+/* styles/global.css
+   -------------------------------------------------
+   Global resets and base element styles.
+   Every component can rely on these defaults, so individual
+   component CSS files only need to describe what is unique.
+   ------------------------------------------------- */
+
+/* Reset: remove default margins/padding and use border-box sizing
+   so padding never makes elements wider than expected. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Smooth scrolling for anchor jumps and back-to-top */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text);
+}
+
+h1 { font-size: var(--font-size-2xl); }
+h2 { font-size: var(--font-size-xl); }
+h3 { font-size: var(--font-size-lg); }
+
+/* Paragraphs */
+p {
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* Buttons — a neutral base style. Components can extend with
+   their own class (e.g. .generate-button) for specific looks. */
+button {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+button:active {
+  transform: translateY(1px);
+}
+
+/* Generic container that centers content and caps width */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+/* Utility: stack children vertically with consistent spacing */
+.stack > * + * {
+  margin-top: var(--space-2);
+}
+
+/* Custom scrollbar so the app feels polished on desktop */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Disable smooth scrolling for reduced-motion users */
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Visible focus for keyboard navigation across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
